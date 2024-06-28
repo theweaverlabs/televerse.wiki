@@ -151,10 +151,12 @@ class MyContext extends Context {
     print('Name: $name, Age: $age');
   }
 
-  // Static method that returns ContextConstructor 
-  static ContextConstructor<MyContext> create(String name, int age) {
+  // Static method that returns ContextConstructor
+  static ContextConstructor<MyContext> create() {
     return ({required api, required me, required update}) async {
       // Optionally do some processing if you'd like to :)
+      final name = await getName(update);
+      final age = await getAge(update);
       return MyContext(
         api: api,
         me: me,
@@ -201,7 +203,7 @@ properties.
 final bot = Bot<MyContext>(Platform.environment["BOT_TOKEN"]!);
 
 // Use the custom context builder with additional properties
-bot.contextBuilder(MyContext.create('Arun', 13));
+bot.contextBuilder(MyContext.create());
 
 // Example command handler
 bot.command('start', (ctx) async {
